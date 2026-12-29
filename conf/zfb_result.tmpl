@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>支付结果 | AI视频工作室</title>
+    <style>
+        :root { color-scheme: light; font: 16px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f1f8f2; color: #142c26; }
+        main { max-width: 680px; margin: 20px auto; padding: 0 16px; }
+        article { overflow: hidden; border: 1px solid #dce6e2; border-radius: 20px; background: #fff; box-shadow: 0 12px 36px #173d2810; }
+        header, .content { padding: clamp(20px, 5vw, 32px); }
+        header { background: #d9efd9; color: #173c2c; }
+        h1, h2, p { margin: 0; }
+        h1 { margin-top: 3px; font-size: clamp(1.85rem, 5vw, 2.2rem); }
+        h2 { margin-bottom: 8px; font-size: 1.2rem; }
+        .brand, .hint, footer { color: #365a47; font-size: 1rem; }
+        code { display: block; padding: 12px 14px; border: 1px solid #dce6e2; border-radius: 10px; background: #f1f8f2; font-size: clamp(1.1rem, 3.5vw, 1.25rem); overflow-wrap: anywhere; }
+        .hint { margin-top: 6px; }
+        .content section + section { margin-top: 16px; }
+        .group { padding-top: 12px; border-top: 1px solid #dce6e2; text-align: center; }
+        .group img { display: block; width: min(100%, 200px); height: auto; margin: 0 auto; }
+        footer { margin-top: 8px; text-align: center; }
+    </style>
+</head>
+<body>
+    <main>
+        <article aria-labelledby="result-title">
+            <header>
+                <p class="brand">AI视频工作室</p>
+                <h1 id="result-title">支付成功</h1>
+            </header>
+            <div class="content">
+                <section>
+                    <h2>{{.kami_title}}</h2>
+                    <code>{{.out_trade_no}}</code>
+                    <p class="hint">订单中的商家订单号就是软件卡密。</p>
+                </section>
+                {{if .clean_code}}
+                <section>
+                    <h2>赠送换机码</h2>
+                    <code>{{.clean_code}}</code>
+                    <p class="hint">更换设备时使用。</p>
+                </section>
+                {{end}}
+                {{if eq .display "block"}}
+                <section class="group">
+                    <h2>用户群</h2>
+                    <img src="https://www.51ai.top/upload/2024/06/qy_group.png" alt="用户群二维码" loading="lazy">
+                </section>
+                {{end}}
+            </div>
+        </article>
+    </main>
+</body>
+</html>

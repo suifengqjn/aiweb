@@ -1,0 +1,17 @@
+{
+  "port": "8100",
+  "account_host": "http://127.0.0.1:8001",
+  "account_sign_key": "13979810925_qjn_",
+  "api_server_host": "https://www.51ai.top",
+  "ali": {
+    "app_id": "2016101202134937",
+    "public_key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlkocZi3TR5x7dhYojMCgRVJpsP3dgXIx+aONGwHU1rvIz3KuZZZwln4ej+qc50Oj8s/LqSbfQ+lw7dQDy+klF0oQvwPh/Ulzp9QBENDwqr761P7LhLMwlUnT6sWul3LISytHSa12l5X+Ep41fGROG2vhTCp1gQC/fzt0HdYnYlUH8hhxVH6cGcPHM9foHmFUaRGy0BgCAxUhtPNs8hujwduhGp9V6YM3d6nNClYDnZrEb9gXpxOYwdH5leAPMPDMgEbkuAKuHpF8lVwlEWzrzzJdSjdy5oyN6zg7askck5VsFKuchN4+Ehs+lMXvaLDFJW2R1wJvg/hlEm70VtgtWQIDAQAB",
+    "private_key": "MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDHVWCd7uNYM/31PvCheG88lnGH3FFoMCGvUGBFbKW5RPTZt8XneEvynDTmrsCnYMFBCokVlBNRgM4ov5bD0uOmP0qrnrfieMz+NzBZxR/bfQRPbecCNU308FCz8BFaBWK25t1A/iUkMGbm/pHORpRUJ3A1HesMqSPGzwWXjTqxqfsiPwPUWlXE9w/Mdyn50I5266JFeDzROglhxiEUwvXDVPKEBPOTcpCFV5RC/8S2pM1Vsnbm5WdwOONbekPuuODPjYV5nZm+wwnO8w/jxsmzvFok9IbnETrq14FtM/ThXcxul3GfcGZocbm6a04HI+16aXo2RbhrflSTIX4nJvUvAgMBAAECggEAMOxWg0y/hcV0/j1NaAQcIR23jaXYYR73FYU/q6pn3ln7UnhVXWNcGJaYMUoQxMPtip4gWSh3uVhIwR2MzlEzSHleRVL2ROJrRbWb61yDXiaH6UrLGPKmSIi29gLk71hFCykMgsgdq40ppGY0uRD/lMv9MTw/lWLqAgCLmc+y6Smk3LxHIAr8SQym2zTGFJts1co7rPnoMhY1suvjcW74c9lIEFTKFjyFcIWnTX+5EUxx2b1ySiEDIXD7xW8GNni2Alep1k+pVriAwkUT1aK53rAuuUV6o57Ah71AHBAJlvtsa6TBD8zdRL2f8KsSFMyKEiUmS2a37kaxFA8PcdOxmQKBgQD0QuI3y3CBUndLl8Hrc7xEhAEU45xjmQG7Ke8rbvPGeoAfGjHXu2mLiDWlGe9+GanxSwBO1xtZflvzaDcggmRa/7Jxsd1+fsUYQpN6fpI8DVhEz4verDDh6ywsNgpdBL5s2OJyhtL9nQudJ222JbN/PbKmL2QCNJ9iPxTfzpGf7QKBgQDQ6cDHs2HLmQP2LsLxYCD3aG9PwRp9LkAbhnwHX1RBblUW/x0oHUH8bPP5IxAjtdTqK/hsN+hGFlbk3c+9ty6GXj2XTlLSFJ/4mj0DeJz7gfm+47zJoosaJAogsIPzZCiGvFjRof+K/Lj493bz26r8UcRNNtnDwis9V4AwQrquCwKBgQCY0zAOkK63ew1AspaV5jeo9p5mn3I9roGyxK3rkuPbDtISo6UDwTJsJrDJt8xsLUpyueZbbaKi/7gwNsgnAu4fMVRIZmyatF5Eq4LyZTbBc+gCRYjRrRJ4h1d/4d/iCxHJsHkeBtUD8LpPfVfbWwNPXR7lc0kzSBFguu8oiGn8kQKBgQCDRR4ZXaHpqLBQlHlx6hFM5JZs6s2WMuWdZhexGjl7E7Trykmr1xaLYnq65UlS5wJuUkq61TZiM89N6AKNFvlo/PZ+iHyJ/OO39lK4R6V8c+NWCwupNzVoq5Shjcibuyer4dV9g+lqj/o6lmRsPm9mNIrAaeLTmsJIvR6TNJrQmQKBgCuK9GsnMxUuruqISwoM9khBrdzrzkCGj0HgBs4nl2O0EmIJk8enzPrUPnOciqXIeaK9r0Zh+8xw0DA2d8bNgKos3jMK+odHWrULZzeSdNl6sXeuEql8NhD0XaMp23BzFl6iNcOiwr2M7OIUYiQSnr8+l0/kk9WNpwRY6XcSNo0Z"
+  },
+  "weixin": {
+    "cert": "./conf/weixin_cert.p12",
+    "app_id": "ww4dff977d81d7f3b2",
+    "mch_id": "1660822746",
+    "api_key": "8d5b7f1eafa0e19a8e672e438112fegd"
+  }
+}

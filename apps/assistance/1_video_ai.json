@@ -1,0 +1,41 @@
+{
+  "db_name": "video_ai",
+  "app_name": "AI快剪",
+  "url": "https://doc.51ai.top/#/soft/aicut",
+  "video_url": "https://www.bilibili.com/video/BV1a4421S7vC/",
+  "download_url": "https://diqicg64yaa.feishu.cn/drive/folder/MNYvf4Rfkly4JYdINoPcJRMTnJb",
+  "sub_items": {
+    "1": {
+      "acc_type": "1",
+      "desc": "有效期24小时，可绑定设备1台",
+      "price": "19"
+    },
+    "2": {
+      "acc_type": "2",
+      "desc": "有效期30天，可绑定设备1台",
+      "price": "99"
+    },
+    "3": {
+      "acc_type": "3",
+      "desc": "有效期365天，可绑定设备2台",
+      "price": "599"
+    },
+    "9": {
+      "acc_type": "9",
+      "desc": "有效期50年，可绑定设备3台",
+      "price": "1499"
+    }
+  },
+  "index": 1,
+  "tips" :[
+    "1. 月卡支持2台电脑使用,年卡3台，永久卡3台",
+    "2. AI快剪一卡通用(可同时登入AI裂变，AI视频解说，AIword转视频，AI霸屏大师)"
+  ],
+  "sta_type_list": [
+    2,3,4,8,9
+  ],
+  "common_agent_create_list": [4],
+  "super_agent_create_list": [
+    2,3,4,8,9
+  ]
+}

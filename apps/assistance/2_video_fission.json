@@ -1,0 +1,43 @@
+{
+  "db_name": "video_fission",
+  "app_name": "AI裂变",
+  "url": "https://doc.51ai.top/#/soft/videoFission",
+  "video_url": "https://www.bilibili.com/video/BV1a4421S7vC/",
+  "download_url": "https://diqicg64yaa.feishu.cn/drive/folder/Cl3BfFig9lOTL4dSxXGcLbF2ngg",
+  "sub_items": {
+    "1": {
+      "acc_type": "1",
+      "desc": "有效期24小时，可绑定设备1台",
+      "price": "6"
+    },
+    "2": {
+      "acc_type": "2",
+      "desc": "有效期30天，可绑定设备1台",
+      "price": "69"
+    },
+    "3": {
+      "acc_type": "3",
+      "desc": "有效期365天，可绑定设备2台",
+      "price": "499"
+    },
+    "9": {
+      "acc_type": "9",
+      "desc": "有效期50年，可绑定设备3台",
+      "price": "899"
+    }
+  },
+  "index": 2,
+  "tips": [
+    "1. 月卡有效期31天，支持 2 台电脑使用",
+    "2. 年卡有效期365天，支持 3 台电脑使用",
+    "3. 永久卡终身有效，支持 3 台电脑使用",
+    "4. 跟快剪对比，裂变没有配音相关功能"
+  ],
+  "sta_type_list": [
+    2,3,4,9
+  ],
+  "common_agent_create_list": [4],
+  "super_agent_create_list": [
+    2,3,4,9
+  ]
+}

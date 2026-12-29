@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>支付宝在线支付 | AI视频工作室</title>
+    <style>
+        :root { color-scheme: light; font: 16px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #edf6f4; color: #173a36; }
+        main { max-width: 560px; margin: clamp(24px, 7vh, 72px) auto; padding: 0 16px; }
+        .card { overflow: hidden; border: 1px solid #d4e7e2; border-radius: 20px; background: #fff; box-shadow: 0 12px 36px #164d4214; }
+        header { padding: clamp(22px, 6vw, 36px); background: #caebe3; color: #153f38; }
+        header p { margin: 0; color: #32645b; font-size: .875rem; }
+        h1 { margin: 6px 0 22px; font-size: clamp(1.5rem, 5vw, 2rem); }
+        .amount-label { display: block; color: #32645b; font-size: .875rem; }
+        .amount { display: block; margin-top: 3px; font-size: clamp(1.7rem, 6vw, 2.5rem); font-weight: 700; overflow-wrap: anywhere; }
+        form { padding: clamp(20px, 6vw, 36px); }
+        dl { margin: 0 0 24px; padding-bottom: 20px; border-bottom: 1px solid #d4e7e2; }
+        dl div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 8px; margin-bottom: 10px; }
+        dl div:last-child { margin-bottom: 0; }
+        dt, label span, footer { color: #496760; font-size: .875rem; }
+        dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+        label { display: block; margin: 0 0 6px; font-weight: 600; }
+        label span { font-weight: 400; }
+        input:not([type=hidden]), button { width: 100%; min-height: 46px; border-radius: 10px; font: inherit; }
+        input:not([type=hidden]) { margin-bottom: 16px; padding: 10px 12px; border: 1px solid #a8c7bf; background: #fff; color: inherit; }
+        input::placeholder { color: #496760; }
+        :focus-visible { outline: 3px solid #178575; outline-offset: 3px; }
+        button { margin-top: 4px; border: 0; background: #14685c; color: #fff; font-weight: 700; cursor: pointer; }
+        button:hover { background: #0f5148; }
+        footer { margin: 18px 0 0; text-align: center; }
+        main { margin-top: 16px; margin-bottom: 12px; }
+        header, form { padding: clamp(14px, 4vw, 22px); }
+        h1 { margin: 2px 0 8px; font-size: clamp(1.25rem, 4vw, 1.6rem); }
+        .amount { font-size: clamp(1.5rem, 5vw, 2rem); }
+        dl { margin-bottom: 12px; padding-bottom: 10px; }
+        dl div { margin-bottom: 4px; }
+        label { margin-bottom: 3px; }
+        input:not([type=hidden]) { min-height: 42px; padding: 7px 10px; margin-bottom: 8px; }
+        footer { margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="card" aria-labelledby="payment-title">
+            <header>
+                <p>AI视频工作室</p>
+                <h1 id="payment-title">支付宝在线支付</h1>
+                <span class="amount-label">付款金额</span>
+                <strong class="amount">¥ video_shop_space_price</strong>
+            </header>
+            <form name="alipayment" action="video_shop_space_payUrl" method="post">
+                <input type="hidden" name="WIDsubject" value="video_shop_space_appSubject">
+                <dl>
+                    <div><dt>订单名称</dt><dd>video_shop_space_appSubject</dd></div>
+                    <div><dt>商品描述</dt><dd>video_shop_space_desc</dd></div>
+                    <div><dt>软件信息</dt><dd>video_shop_space_url</dd></div>
+                </dl>
+                <div class="fields">
+                    <div>
+                        <label for="email">接收邮箱 <span>选填</span></label>
+                        <input id="email" name="email" type="text" inputmode="email" autocomplete="email" placeholder="用于接收卡密">
+                    </div>
+                    <div>
+                        <label for="user_remark">订单备注 <span>选填</span></label>
+                        <input id="user_remark" name="user_remark" type="text" placeholder="备注将随卡密邮件发送">
+                    </div>
+                </div>
+                <button type="submit">确认付款</button>
+            </form>
+        </section>
+        <footer>AI视频工作室</footer>
+    </main>
+</body>
+</html>

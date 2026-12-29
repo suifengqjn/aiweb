@@ -1,0 +1,32 @@
+{
+  "db_name": "ks_publish",
+  "app_name": "AI快手发布",
+  "url": "https://doc.51ai.top/#/soft/ksPublish",
+  "video_url": "https://www.bilibili.com/video/BV1bZo7YjELe/",
+  "download_url": "https://diqicg64yaa.feishu.cn/drive/folder/EjClfYwlnlYhdpd1PcYcscgFntc",
+  "sub_items": {
+    "1": {
+      "acc_type": "1",
+      "desc": "有效期24小时，可绑定设备1台",
+      "price": "6"
+    },
+    "2": {
+      "acc_type": "2",
+      "desc": "有效期31天，可绑定设备1台",
+      "price": "69"
+    }
+  },
+  "index": 10,
+  "tips": [
+    "1. 日卡有效期24小时，支持 1 台电脑使用",
+    "2. 月卡有效期31天，支持 2 台电脑使用",
+    "3. 发布功能通过官方协议实现"
+  ],
+  "sta_type_list": [
+    2
+  ],
+  "common_agent_create_list": [],
+  "super_agent_create_list": [
+    2
+  ]
+}

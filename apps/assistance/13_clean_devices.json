@@ -1,0 +1,26 @@
+{
+  "db_name": "clean_devices",
+  "app_name": "换机码",
+  "url": "https://www.bilibili.com/video/BV16v4y1f7F9/",
+  "video_url": "",
+  "download_url": "",
+  "sub_items": {
+    "2": {
+      "acc_type": "2",
+      "desc": "一次性清除所有绑定设备",
+      "price": "2"
+    }
+  },
+  "index": 13,
+  "tips": [
+    "1. 一张换机码只能使用一次",
+    "2. 一次性清除所有设备"
+  ],
+  "sta_type_list": [
+    2
+  ],
+  "common_agent_create_list": [],
+  "super_agent_create_list": [
+    2
+  ]
+}

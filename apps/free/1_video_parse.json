@@ -1,0 +1,20 @@
+{
+  "db_name": "video_parse",
+  "app_name": "AI采集",
+  "url": "https://doc.51ai.top/#/soft/aicut",
+  "video_url": "",
+  "download_url": "",
+  "sub_items": {
+  },
+  "index": 1,
+  "tips" :[
+    "1. 本软件免费"
+  ],
+  "sta_type_list": [
+    2,3,4,8,9
+  ],
+  "common_agent_create_list": [4],
+  "super_agent_create_list": [
+    2,3,4,8,9
+  ]
+}

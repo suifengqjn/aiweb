@@ -1,0 +1,32 @@
+{
+  "db_name": "video_ocr",
+  "app_name": "AI文字识别",
+  "url": "https://doc.51ai.top/#/soft/videoOCR",
+  "video_url": "https://www.bilibili.com/video/BV1a4421S7vC/",
+  "download_url": "https://diqicg64yaa.feishu.cn/drive/folder/Cl3BfFig9lOTL4dSxXGcLbF2ngg",
+  "sub_items": {
+    "2": {
+      "acc_type": "2",
+      "desc": "有效期30天，可绑定设备1台",
+      "price": "1"
+    },
+    "3": {
+      "acc_type": "3",
+      "desc": "有效期365天，可绑定设备2台",
+      "price": "6"
+    }
+  },
+  "index": 8,
+  "tips": [
+    "1. 月卡有效期24小时，支持 1 台电脑使用，可使用全部功能",
+    "2. 月卡有效期30天， 支持 1 台电脑使用，可使用全部功能",
+    "3. 年卡有效期365天，支持 2 台电脑使用，可使用全部功能"
+  ],
+  "sta_type_list": [
+    2,3,4
+  ],
+  "common_agent_create_list": [4],
+  "super_agent_create_list": [
+    2,3,4
+  ]
+}

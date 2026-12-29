@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卡密订单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+        }
+
+        /* 邮件外部容器 —— 提供温和的背景 & 居中留白 */
+        .email-wrapper {
+            background-color: #f2f5f9;  /* 柔灰背景 */
+            padding: 32px 16px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 主卡片 —— 圆角、阴影、白底，信息承载区 */
+        .card {
+            max-width: 520px;  /* 稍微加宽一点，给长卡密更多空间 */
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -8px rgba(0, 10, 30, 0.15), 0 5px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        /* 装饰头 —— 用渐变细条增加设计感 */
+        .card-header-accent {
+            height: 8px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+        }
+
+        /* 内边距区域 */
+        .card-content {
+            padding: 32px 28px 36px 28px;
+        }
+
+        /* 月卡标识行 */
+        .badge-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .badge-icon {
+            background: #eef2ff;
+            border-radius: 40px;
+            padding: 6px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #4f46e5;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+        }
+
+        .badge-icon span {
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        .badge-icon .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #4f46e5;
+            border-radius: 50%;
+            margin-right: 2px;
+        }
+
+        /* 主标题 */
+        .title-section {
+            margin-bottom: 28px;
+        }
+
+        .main-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #1e293b, #0f1829);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .main-title-light {
+            font-weight: 400;
+            color: #5b687c;
+            font-size: 1rem;
+            letter-spacing: normal;
+            background: none;
+            -webkit-text-fill-color: #5b687c;
+            margin-top: 6px;
+        }
+
+        /* 信息列表 —— 现代分隔，清晰数据 */
+        .info-grid {
+            background-color: #f8fafd;
+            border-radius: 24px;
+            padding: 20px 22px;
+            margin: 22px 0 20px 0;
+            border: 1px solid #e9edf4;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #dce3ec;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-item:first-child {
+            padding-top: 0;
+        }
+
+        .info-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #44556b;
+            font-weight: 500;
+            font-size: 1rem;
+            flex-shrink: 0;  /* 防止标签被压缩 */
+        }
+
+        .info-label span {
+            font-size: 1.25rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            font-size: 1.2rem;
+            background: #ffffff;
+            padding: 4px 14px;
+            border-radius: 40px;
+            color: #1a2b3e;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+            letter-spacing: 0.2px;
+            /* 增加文本安全措施 */
+            max-width: 70%;      /* 限制最大宽度，留给标签足够空间 */
+            text-align: right;
+            word-break: break-word;  /* 允许长单词换行 */
+            white-space: normal;     /* 允许文本换行 */
+        }
+
+        .value-highlight {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white !important;
+            border: none;
+            box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* 卡密区域单独样式 —— 完美适配长字符串 */
+        .card密-value {
+            font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+            font-size: 1rem;           /* 稍微减小字号以容纳更多字符 */
+            line-height: 1.5;
+            letter-spacing: 0.5px;
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 10px 18px;
+            border-radius: 60px;
+            border: 1px solid #3b4a5e;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+            max-width: 100%;            /* 允许宽度自适应 */
+            word-break: break-all;      /* 关键！强制长字符串在任意字符间断行 */
+            white-space: normal;
+            text-align: left;
+            display: inline-block;      /* 适应inline-block父级 */
+            width: auto;
+            min-width: 140px;           /* 确保不太窄 */
+        }
+
+        /* 备注框单独样式 */
+        .remark-box {
+            margin-top: 28px;
+            background-color: #fff9f0;
+            border-left: 5px solid #f59e0b;
+            border-radius: 20px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 6px 12px rgba(245, 158, 11, 0.08);
+            border: 1px solid #ffedd5;
+        }
+
+        .remark-icon {
+            background: #f59e0b20;
+            width: 42px;
+            height: 42px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .remark-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #7b5e3c;
+            word-break: break-word;
+            flex: 1;
+        }
+
+        .remark-text strong {
+            font-weight: 700;
+            color: #b45309;
+            margin-right: 6px;
+        }
+
+        /* 底部水印/辅助信息 */
+        .footer-note {
+            margin-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #8a99b4;
+            font-size: 0.8rem;
+            border-top: 1px solid #eef2f6;
+            padding-top: 18px;
+        }
+
+        .footer-note .emoji-small {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        .footer-note a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* 确保所有文字在深色邮件客户端也相对兼容 */
+        @media (prefers-color-scheme: dark) {
+            .email-wrapper {
+                background-color: #1a1f2b;
+            }
+            .card {
+                background-color: #232937;
+                border-color: #364153;
+            }
+            .main-title {
+                background: linear-gradient(145deg, #e1e9f5, #cbd5e1);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .main-title-light {
+                -webkit-text-fill-color: #9aa9bb;
+                color: #9aa9bb;
+            }
+            .info-grid {
+                background-color: #1e2633;
+                border-color: #314159;
+            }
+            .info-item {
+                border-bottom-color: #314159;
+            }
+            .info-label {
+                color: #a6b7cf;
+            }
+            .info-value {
+                background: #2b3445;
+                color: #eaf0f9;
+                border-color: #40536d;
+            }
+            .value-highlight {
+                background: linear-gradient(135deg, #6366f1, #818cf8);
+                border-color: #4f52e0;
+            }
+            .card密-value {
+                background: #0e1727;
+                color: #e2e8f0;
+                border-color: #4b5d79;
+            }
+            .remark-box {
+                background-color: #2f2b23;
+                border-left-color: #fbbf24;
+                border-color: #4d3e2b;
+            }
+            .remark-text {
+                color: #fcd9a7;
+            }
+            .remark-text strong {
+                color: #fbbf24;
+            }
+            .footer-note {
+                color: #7f8fa6;
+                border-top-color: #314159;
+            }
+        }
+
+        /* 移动端小调整 */
+        @media (max-width: 480px) {
+            .card-content {
+                padding: 24px 18px 28px 18px;
+            }
+            .info-item {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .info-value {
+                font-size: 1rem;
+                padding: 4px 10px;
+                max-width: 100%;  /* 移动端允许更宽 */
+            }
+            .card密-value {
+                font-size: 0.85rem;
+                padding: 8px 14px;
+            }
+            .main-title {
+                font-size: 1.7rem;
+            }
+            .badge-row {
+                margin-bottom: 18px;
+            }
+        }
+
+        /* 针对特别长的卡密，确保在小桌面也不溢出 */
+        @media (max-width: 600px) {
+            .info-item {
+                flex-wrap: wrap;
+            }
+            .info-label {
+                min-width: 80px;
+            }
+            .info-value {
+                max-width: 100%;
+                width: auto;
+                text-align: left;
+            }
+            .card密-value {
+                width: 100%;          /* 换行时占满，避免挤压 */
+            }
+        }
+    </style>
+</head>
+<body style="margin:0; padding:0; background-color: #f2f5f9; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;">
+    <!-- 邮件整体容器：部分邮件客户端会去掉body背景，所以wrapper承担背景 -->
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="#f2f5f9" style="background-color: #f2f5f9; width: 100%;">
+        <tr>
+            <td align="center" style="padding: 30px 16px;">
+                <!-- 主卡片表格：保证Outlook等兼容 -->
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 550px; width: 100%; margin: 0 auto; border-collapse: collapse;">
+                    <tr>
+                        <td bgcolor="#ffffff" style="background-color: #ffffff; border-radius: 32px; box-shadow: 0 20px 35px -8px rgba(0,10,30,0.15); border: 1px solid #e0e7ef; border-radius: 32px; overflow: hidden;">
+                            <!-- 装饰色带 -->
+                            <table width="100%" cellpadding="0" cellspacing="0" style="height:8px; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);"><tr><td style="height:8px;"></td></tr></table>
+
+                            <!-- 主要内容区域（采用嵌套表格保证布局，同时保留div灵活性） -->
+                            <div class="card-content" style="padding: 32px 28px 36px 28px; color: #1a2b3e;">
+                                <!-- 月卡标记行 -->
+                                <div class="badge-row" style="margin-bottom: 24px; display: flex; align-items: center;">
+                                    <span class="badge-icon" style="background: #eef2ff; border-radius: 40px; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px; color: #4f46e5; font-weight: 500; font-size: 0.85rem; border: 1px solid rgba(79,70,229,0.2);">
+                                        <span style="font-size:1.2rem;">🎫</span>
+                                        <span class="dot" style="display: inline-block; width: 8px; height: 8px; background: #4f46e5; border-radius: 50%;"></span>
+                                        订阅凭证
+                                    </span>
+                                </div>
+
+                                <!-- 标题区 -->
+                                <div class="title-section" style="margin-bottom: 24px;">
+
+                                </div>
+
+                                <!-- 信息网格 (类型/金额/卡密) 已适配长卡密 -->
+                                <div class="info-grid" style="background:#f8fafd; border-radius:24px; padding:20px 22px; margin:20px 0; border:1px solid #e9edf4;">
+                                    <!-- 类型 -->
+                                    <div class="info-item" style="display: flex; align-items: center; justify-content: space-between; padding:12px 0; border-bottom:1px dashed #dce3ec;">
+                                        <span class="info-label" style="display: flex; align-items: center; gap:10px; color:#44556b; font-weight:500;">
+                                            <span style="font-size:1.4rem;">📋</span> 类型
+                                        </span>
+                                        <span class="info-value" style="font-weight:600; font-size:1.2rem; background:#fff; padding:4px 18px; border-radius:40px; color:#1a2b3e; border:1px solid #e2e8f0;">order_subject</span>
+                                    </div>
+                                    <!-- 金额 -->
+                                    <div class="info-item" style="display: flex; align-items: center; justify-content: space-between; padding:12px 0; border-bottom:1px dashed #dce3ec;">
+                                        <span class="info-label" style="display: flex; align-items: center; gap:10px; color:#44556b; font-weight:500;">
+                                            <span style="font-size:1.4rem;">💰</span> 金额
+                                        </span>
+                                        <span class="info-value value-highlight" style="font-weight:600; font-size:1.2rem; background:#fff; padding:4px 18px; border-radius:40px; border:1px solid #e2e8f0; background: linear-gradient(135deg,#4f46e5,#6366f1); color:white !important; border:none; box-shadow:0 6px 14px rgba(79,70,229,0.25);">order_amount</span>
+                                    </div>
+                                    <!-- 卡密 (完美适配长字符串：自动换行 + 等宽字体) -->
+                                    <div class="info-item" style="display: flex; align-items: center; justify-content: space-between; padding:12px 0; border-bottom:none; padding-bottom:0;">
+                                        <span class="info-label" style="display: flex; align-items: center; gap:10px; color:#44556b; font-weight:500;">
+                                            <span style="font-size:1.4rem;">🔑</span> 卡密
+                                        </span>
+                                        <span class="info-value card密-value" style="font-family:'SF Mono','Fira Code',monospace; font-size:1rem; line-height:1.5; letter-spacing:0.5px; background:#1e293b; color:#f8fafc; padding:10px 18px; border-radius:60px; border:1px solid #3b4a5e; box-shadow:inset 0 2px 5px rgba(0,0,0,0.2); word-break:break-all; white-space:normal; max-width:100%;">order_kami</span>
+                                    </div>
+                                </div>
+
+                                <!-- 备注框独立区域，更加醒目 -->
+                                <div class="remark-box" style="margin-top: 18px; background:#fff9f0; border-left:5px solid #f59e0b; border-radius:20px; padding:18px 22px; display: flex; align-items: center; gap:14px; box-shadow:0 6px 12px rgba(245,158,11,0.08); border:1px solid #ffedd5;">
+                                    <div class="remark-icon" style="background:#f59e0b20; width:42px; height:42px; border-radius:30px; display:flex; align-items:center; justify-content:center; font-size:1.8rem;">📝</div>
+                                    <div class="remark-text" style="font-size:1.15rem; font-weight:500; color:#7b5e3c; word-break:break-word;">
+                                        <strong>备注</strong> order_remark
+                                    </div>
+                                </div>
+
+                                <!-- 底部脚注 (干净且不干扰主要内容) -->
+                                <div class="footer-note" style="margin-top: 32px; display: flex; justify-content: space-between; color:#8a99b4; font-size:0.8rem; border-top:1px solid #eef2f6; padding-top:18px;">
+                                    <span class="emoji-small" style="font-size:1rem;">✨ 请妥善保管卡密</span>
+                                    <span style="font-size:0.75rem;">此邮件为系统自动发送，请勿直接回复<a href="#" style="color:#4f46e5; text-decoration:none; font-weight:500;"></a></span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <div style="margin-top: 16px; color:#6a7894; font-size:0.75rem; max-width:480px;">
+                    此卡密已于 <span style="font-weight:500;">order_time</span> 生成。
+                </div>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
